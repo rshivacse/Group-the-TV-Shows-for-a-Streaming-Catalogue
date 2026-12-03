@@ -1,0 +1,13 @@
+results_1 = {
+    "tv_shows": int(len(catalogue.loc[catalogue["type"].eq("TV Show")])),
+    "shows_kept": int(len(shows)),
+    "seasons_median": float(features["seasons"].median()),
+    "seasons_max": float(features["seasons"].max()),
+    "unscaled_group_sizes": pd.Series(unscaled_labels).value_counts().sort_index().astype(int).tolist(),
+    "scaled_means_all_zero": bool(np.allclose(X.mean(axis=0), 0)),
+    "scaled_spreads_all_one": bool(np.allclose(X.std(axis=0), 1)),
+}
+print(results_1)
+
+
+{'tv_shows': 2410, 'shows_kept': 2408, 'seasons_median': 1.0, 'seasons_max': 16.0, 'unscaled_group_sizes': [1785, 518, 95, 10], 'scaled_means_all_zero': True, 'scaled_spreads_all_one': True}
