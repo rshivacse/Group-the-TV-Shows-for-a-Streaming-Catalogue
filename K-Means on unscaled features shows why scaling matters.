@@ -1,0 +1,27 @@
+K-Means on unscaled features shows why scaling matters.
+
+unscaled_model = KMeans(n_clusters=4, n_init=10, random_state=SEED).fit(features)
+unscaled_labels = by_size(unscaled_model.labels_)
+unscaled_order = pd.Series(unscaled_model.labels_).value_counts().index
+centres = pd.DataFrame(unscaled_model.cluster_centers_, columns=FEATURES).loc[unscaled_order].reset_index(drop=True)
+centres.index.name = "group"
+print("Unscaled group centres:")
+display(centres.round(2))
+print("Unscaled group sizes (largest first):", pd.Series(unscaled_labels).value_counts().sort_index().tolist())
+scaler = StandardScaler()
+X = scaler.fit_transform(features)
+print("Scaled feature means:", np.round(X.mean(axis=0), 10))
+print("Scaled feature standard deviations:", np.round(X.std(axis=0), 10))
+
+
+Unscaled group centres:
+seasons	release_year	maturity	n_genres	n_countries
+group					
+0	1.76	2018.36	2.05	2.30	1.12
+1	1.60	2012.68	1.73	2.35	1.14
+2	2.94	2000.08	1.35	1.88	1.34
+3	3.40	1965.20	1.50	2.20	1.10
+
+Unscaled group sizes (largest first): [1785, 518, 95, 10]
+Scaled feature means: [ 0. -0.  0. -0. -0.]
+Scaled feature standard deviations: [1. 1. 1. 1. 1.]
