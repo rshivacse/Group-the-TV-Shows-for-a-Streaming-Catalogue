@@ -1,0 +1,55 @@
+Task 3 · Grow the groups step by step with hierarchical clustering
+
+
+sample = shows.sample(40, random_state=SEED)
+X_sample = X[sample.index]
+links = linkage(X_sample, method="ward")
+last_join_height = float(links[-1, 2])
+plt.figure(figsize=(13, 5))
+dendrogram(links, labels=sample["title"].astype(str).tolist(), leaf_rotation=90, leaf_font_size=7)
+plt.title("Ward hierarchical clustering of a 40-show sample")
+plt.ylabel("Ward join height (increase in within-group variation)")
+plt.tight_layout()
+plt.show()
+sample_labels = fcluster(links, k, criterion="maxclust")
+sample_sizes = sorted(pd.Series(sample_labels).value_counts().tolist(), reverse=True)
+ward = AgglomerativeClustering(n_clusters=k, linkage="ward").fit(X)
+ward_groups = by_size(ward.labels_)
+ward_sizes = pd.Series(ward_groups).value_counts().sort_index().astype(int).tolist()
+cross_table = pd.crosstab(pd.Series(kmeans_groups, name="K-Means"), pd.Series(ward_groups, name="Ward"))
+print("Height of last join:", round(last_join_height, 2))
+print("Sample cut sizes (largest first):", sample_sizes)
+print("Ward sizes on all shows (largest first):", ward_sizes)
+print("K-Means rows by Ward columns:")
+display(cross_table)
+
+
+
+Height of last join: 9.38
+Sample cut sizes (largest first): [19, 10, 5, 5, 1]
+Ward sizes on all shows (largest first): [1167, 585, 424, 167, 65]
+K-Means rows by Ward columns:
+Ward	0	1	2	3	4
+K-Means					
+0	1042	0	4	14	0
+1	78	519	2	4	0
+2	46	57	414	13	0
+3	1	9	4	135	0
+4	0	0	0	1	65
+
+
+
+
+
+results_3 = {
+    "last_join_height": round(last_join_height, 2),
+    "sample_cut_sizes": sample_sizes,
+    "ward_group_sizes": ward_sizes,
+    "cross_table": cross_table.values.astype(int).tolist(),
+}
+print(results_3)
+
+
+{'last_join_height': 9.38, 'sample_cut_sizes': [19, 10, 5, 5, 1], 'ward_group_sizes': [1167, 585, 424, 167, 65], 'cross_table': [[1042, 0, 4, 14, 0], [78, 519, 2, 4, 0], [46, 57, 414, 13, 0], [1, 9, 4, 135, 0], [0, 0, 0, 1, 65]]}
+
+
