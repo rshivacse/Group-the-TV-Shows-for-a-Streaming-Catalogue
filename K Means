@@ -1,0 +1,26 @@
+scaler = StandardScaler()
+scaled_features = scaler.fit_transform(features)
+
+# Let's fit K-Means with 4 clusters as a starting point
+kmeans = KMeans(n_clusters=4, random_state=SEED, n_init=10)
+clusters = kmeans.fit_predict(scaled_features)
+
+# Order clusters by size for standard evaluation
+ordered_clusters = by_size(clusters)
+shows["cluster"] = ordered_clusters
+
+# Show cluster distribution
+print(pd.Series(ordered_clusters).value_counts())
+shows.groupby("cluster")[FEATURES].mean()
+
+0    1586
+1     596
+2     160
+3      66
+Name: count, dtype: int64
+seasons	release_year	maturity	n_genres	n_countries
+cluster					
+0	1.354981	2016.958386	2.517654	2.597730	1.052333
+1	1.651007	2015.963087	0.483221	1.553691	1.092282
+2	6.337500	2010.406250	2.081250	2.162500	1.125000
+3	1.984848	2013.924242	1.212121	1.954545	3.469697
