@@ -1,0 +1,18 @@
+Task 4 · Recommendation for the catalogue team
+
+
+# Refit K-Means using the four original features without country count.
+FEATURES_4 = ["seasons", "release_year", "maturity", "n_genres"]
+X4 = StandardScaler().fit_transform(shows[FEATURES_4])
+km4 = KMeans(n_clusters=k, n_init=10, random_state=SEED).fit(X4)
+without_country_sizes = pd.Series(by_size(km4.labels_)).value_counts().sort_index().astype(int).tolist()
+results_4 = {"kmeans_sizes_without_n_countries": without_country_sizes}
+print(results_4)
+print("Sizes with all five features:", results_2["kmeans_group_sizes"])
+print("Sizes without n_countries:", results_4["kmeans_sizes_without_n_countries"])
+
+
+
+{'kmeans_sizes_without_n_countries': [1080, 602, 536, 133, 57]}
+Sizes with all five features: [1060, 603, 530, 149, 66]
+Sizes without n_countries: [1080, 602, 536, 133, 57]
